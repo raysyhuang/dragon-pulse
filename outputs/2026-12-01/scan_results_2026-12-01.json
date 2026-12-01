@@ -1,11 +1,11 @@
 {
   "date": "2026-12-01",
-  "generated_utc": "2026-12-01T09:46:36.697460",
+  "generated_utc": "2026-12-01T12:02:57.389035",
   "regime": "bear",
   "regime_detail": {
-    "csi300_last": 4114.32,
-    "csi300_sma_short": 4015.34,
-    "csi300_sma_long": 4167.52,
+    "csi300_last": 4082.27,
+    "csi300_sma_short": 4019.01,
+    "csi300_sma_long": 4159.56,
     "market_breadth_pct_above_sma20": 0.4895
   },
   "universe_size": 854,
