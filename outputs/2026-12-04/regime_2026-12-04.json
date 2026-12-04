@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
   "regime": "bear",
-  "csi300_last": 4059.93,
-  "csi300_sma_short": 4015.07,
-  "csi300_sma_long": 4143.67,
-  "market_breadth_pct_above_sma20": 0.534
+  "csi300_last": 4005.79,
+  "csi300_sma_short": 4012.65,
+  "csi300_sma_long": 4134.59,
+  "market_breadth_pct_above_sma20": 0.393
 }
