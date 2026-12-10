@@ -1,15 +1,15 @@
 {
   "date": "2026-12-10",
-  "generated_utc": "2026-12-09T23:53:12.710926",
+  "generated_utc": "2026-12-10T11:29:53.153218",
   "regime": "bear",
   "regime_detail": {
-    "csi300_last": 3995.85,
-    "csi300_sma_short": 4003.29,
-    "csi300_sma_long": 4102.83,
-    "market_breadth_pct_above_sma20": 0.5495
+    "csi300_last": 4016.95,
+    "csi300_sma_short": 4001.94,
+    "csi300_sma_long": 4092.82,
+    "market_breadth_pct_above_sma20": 0.6709
   },
-  "universe_size": 860,
-  "downloaded": 860,
+  "universe_size": 858,
+  "downloaded": 858,
   "download_failed": 0,
   "download_health": "ok",
   "circuit_breaker": null,
