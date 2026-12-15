@@ -1,10 +1,6 @@
 name: CN RS Alpha Fresh Rerun 2026-05-27
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/cn-rs-alpha-rerun-20260527.yml"
   workflow_dispatch:
 
 env:
