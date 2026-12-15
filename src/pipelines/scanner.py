@@ -14,6 +14,7 @@ from typing import Optional
 import pandas as pd
 
 from src.core.config import load_config, get_config_value
+from src.core.session import require_bar_through, resolve_session
 from src.core.data import get_data_functions
 from src.core.universe import exclude_star_market_tickers, get_top_n_cn_by_market_cap
 from src.features.technical import (
@@ -108,10 +109,11 @@ def run_scan(config: dict, asof_date: Optional[str] = None) -> dict:
     Returns dict with keys: date, regime, regime_detail, universe_size, picks, errors.
     """
     # --- Resolve date ---
-    if asof_date:
-        scan_date = asof_date
-    else:
-        scan_date = pd.Timestamp.now(tz="Asia/Shanghai").strftime("%Y-%m-%d")
+    # Without --date the scan is named for the latest closed session, not the
+    # wall-clock day. With --date (pre-open runs), the label is kept but the
+    # data must still reach the latest session closed by then.
+    session = resolve_session(pd.Timestamp(asof_date).date() if asof_date else None)
+    scan_date = asof_date or session.isoformat()
 
     logger.info("=" * 60)
     logger.info("DRAGON PULSE SCAN — %s", scan_date)
@@ -147,6 +149,13 @@ def run_scan(config: dict, asof_date: Optional[str] = None) -> dict:
         provider_config=provider_config,
     )
     csi300_df = csi300_data.get(csi_symbol, pd.DataFrame())
+    # The regime gate silently returns "choppy" on empty data and judges a
+    # stale bar as if it were today's, so refuse both.
+    require_bar_through(
+        csi_symbol,
+        csi300_df.index[-1].date() if not csi300_df.empty else None,
+        session,
+    )
     if not csi300_df.empty:
         csi300_df = csi300_df.rename(columns={c: c.lower() for c in csi300_df.columns if c in ("Open", "High", "Low", "Close", "Volume")})
 

@@ -27,12 +27,36 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Compute trading date
-        id: date
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Cache pip packages
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
         run: |
-          TRADE_DATE=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Resolve trading session
+        id: date
+        env:
+          TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
+        run: |
+          # Name outputs for the latest closed session, not the runner's clock:
+          # GitHub often starts this job after midnight Shanghai or on holidays.
+          TRADE_DATE=$(python -m src.core.session)
+          # Tushare prints some errors to stdout; never accept anything but a date.
+          [[ "${TRADE_DATE}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Unusable session: ${TRADE_DATE}"; exit 1; }
           echo "trade_date=${TRADE_DATE}" >> "$GITHUB_OUTPUT"
-          echo "Trading date: ${TRADE_DATE}"
+          echo "Trading session: ${TRADE_DATE}"
 
       - name: Skip if watchlist already exists (backup run)
         id: check
@@ -45,27 +69,6 @@ jobs:
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Set up Python
-        if: steps.check.outputs.skip != 'true'
-        uses: actions/setup-python@v6
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: Cache pip packages
-        if: steps.check.outputs.skip != 'true'
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-
-      - name: Install dependencies
-        if: steps.check.outputs.skip != 'true'
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
 
       - name: CN provider smoke test
         if: steps.check.outputs.skip != 'true'
@@ -84,7 +87,7 @@ jobs:
           MAS_API_SECRET_KEY: ${{ secrets.MAS_API_SECRET_KEY }}
           DRAGON_PULSE_SKIP_TELEGRAM: "1"
         run: |
-          python main.py scan --config config/default.yaml
+          python main.py scan --config config/default.yaml --date "${{ steps.date.outputs.trade_date }}"
 
       - name: Verify watchlist artifact
         if: steps.check.outputs.skip != 'true'

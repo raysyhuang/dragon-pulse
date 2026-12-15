@@ -122,3 +122,18 @@ def test_backtest_summary_accounts_for_every_emitted_pick():
     for field in ("picks_emitted", "picks_filled", "picks_skipped",
                   "picks_skipped_by_reason", "portfolio_input_set"):
         assert f'"{field}"' in src, f"summary no longer reports {field}"
+
+
+def test_cn_nightly_names_outputs_for_the_resolved_session():
+    workflow_path = REPO_ROOT / ".github" / "workflows" / "cn-nightly.yml"
+    steps = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))["jobs"]["analyze"]["steps"]
+    names = [s.get("name") for s in steps]
+    runs = "\n".join(s.get("run", "") for s in steps)
+
+    assert "python -m src.core.session" in runs
+    assert "date +%Y-%m-%d" not in runs
+    # The session needs Python, and the backup-run skip needs the session.
+    assert names.index("Install dependencies") < names.index("Resolve trading session") < names.index(
+        "Skip if watchlist already exists (backup run)"
+    )
+    assert 'main.py scan --config config/default.yaml --date "${{ steps.date.outputs.trade_date }}"' in runs
