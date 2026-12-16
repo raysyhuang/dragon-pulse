@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-17",
+  "generated_utc": "2026-12-16T19:22:25.610951",
+  "regime": "bear",
+  "regime_detail": {
+    "csi300_last": 3995.2,
+    "csi300_sma_short": 4002.85,
+    "csi300_sma_long": 4062.66,
+    "market_breadth_pct_above_sma20": 0.7091
+  },
+  "universe_size": 857,
+  "downloaded": 857,
+  "download_failed": 0,
+  "download_health": "ok",
+  "circuit_breaker": null,
+  "signals_total": 0,
+  "picks": [],
+  "errors": []
+}
