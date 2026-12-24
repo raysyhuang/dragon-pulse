@@ -1,9 +1,9 @@
 {
-  "capture_sha256": "be901fda8d0ab52f23e5e567011a6c675f0aa1d980ac9ab08dff42133c0869c9",
-  "completed_at": "2026-12-23T17:46:35Z",
+  "capture_sha256": "6e7d97f52679634bb44550dd28a4b5c919905cbc4e1978b7e7b01ccee3ed4efe",
+  "completed_at": "2026-12-24T15:20:37Z",
   "inception": "2026-08-10",
   "ledger": {
-    "latest": "2026-12-23",
-    "rows": 3825
+    "latest": "2026-12-24",
+    "rows": 3826
   }
 }
