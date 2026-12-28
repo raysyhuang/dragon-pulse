@@ -1,13 +1,13 @@
 {
-  "captured_at": "2026-12-25T17:30:56Z",
+  "captured_at": "2026-12-28T18:26:32Z",
   "evidence_label": "RESEARCH_ONLY_NON_BINDING",
   "execution_status": "PAPER_ONLY_NO_ORDERS",
-  "expected_session": "20261225",
+  "expected_session": "20261228",
   "freshness": "CURRENT",
-  "latest_session": "2026-12-25",
-  "ledger_rows": 3827,
-  "query_end_date": "20261226",
-  "response_sha256": "87d1acb56ca09350f01482db246c8cd67ecec1ec4c2c2949949fab2f9be698ed",
-  "rows_appended": 0,
+  "latest_session": "2026-12-28",
+  "ledger_rows": 3828,
+  "query_end_date": "20261229",
+  "response_sha256": "9d90137ed39e26fc435ce8d74877ddd86caab074ee45aa16e907028f36b0d820",
+  "rows_appended": 1,
   "ts_code": "399006.SZ"
 }
