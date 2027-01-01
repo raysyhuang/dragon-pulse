@@ -60,3 +60,7 @@ Start quarters overlap heavily, so 41/41 and 76/76 are not independent confirmat
 ## Limits
 
 One country, one history and one data provider. Cash is a flat 1.8%. The treasury index is not the exact index 511010 tracks: the ETF lagged it in most recent years. Taxes are not modelled. The strategy ideas were proposed with knowledge of recent gold and dividend performance.
+
+## Paper tracking
+
+`scripts/multi_asset_paper_sleeve.py` records G daily from its first scheduled run, using the preregistered rule unchanged. The first row is labelled INCEPTION and earns nothing; there is no backfill. It is a record only: no promotion rule is attached, and a few quarters of data cannot confirm the result.
