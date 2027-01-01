@@ -1,0 +1,67 @@
+name: Multi-Asset Paper Sleeve
+
+# PAPER ONLY. Records the fixed 25/25/25/25 rule from
+# docs/research/2027-01-01-prereg-dividend-lowvol-multi-asset.md.
+# No orders, no alerts. It writes one ledger file and nothing else.
+# Reruns are safe: recorded sessions are verified, never rewritten.
+
+on:
+  schedule:
+    # 22:30 Shanghai, after index total-return and gold closes are published
+    - cron: "30 14 * * 1-5"
+    # Backup, 07:30 Shanghai the next morning
+    - cron: "30 23 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: multi-asset-sleeve
+  cancel-in-progress: false
+
+jobs:
+  record:
+    name: Record multi-asset paper portfolio
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TZ: "Asia/Shanghai"
+      LEDGER: outputs/paper_lab/multi_asset_paper_ledger.jsonl
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main          # the ledger is canonical on main only
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --quiet "pandas>=1.5.0,<3.0" requests pytest
+      - name: Safety tests
+        run: python -m pytest tests/test_multi_asset_paper_sleeve.py tests/test_allocation_study.py -q
+      - name: Record
+        id: record
+        env:
+          TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
+        run: |
+          set +e
+          python scripts/multi_asset_paper_sleeve.py 2>&1 | tee sleeve.log
+          RC=${PIPESTATUS[0]}
+          echo "rc=${RC}" >> "$GITHUB_OUTPUT"
+          { echo '```'; cat sleeve.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Commit new rows
+        # rc 1 means a later session is missing; the rows already written are still valid
+        if: ${{ steps.record.outputs.rc == '0' || steps.record.outputs.rc == '1' }}
+        run: |
+          [ -f "$LEDGER" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$LEDGER"
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "auto: multi-asset paper sleeve $(tail -1 "$LEDGER" | python -c 'import json,sys; print(json.load(sys.stdin)["trade_date"])')"
+          bash scripts/gha_push_with_rebase.sh main 3
+      - name: Fail if recording reported a problem
+        if: ${{ steps.record.outputs.rc != '0' }}
+        run: |
+          echo "sleeve exited ${{ steps.record.outputs.rc }}"
+          exit 1
