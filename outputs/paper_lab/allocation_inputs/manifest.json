@@ -1,0 +1,83 @@
+{
+  "captured_at": "2027-01-01T04:47:57.914904+00:00",
+  "provider": "tushare",
+  "series": {
+    "bond": {
+      "first": "20040102",
+      "last": "20261231",
+      "rows": 5586,
+      "sha256": "3b6011e1b49471b5b91bbeb5cca162e8353aec634a68cbdcecef3d7ce11f2d5e",
+      "ts_code": "000012.SH"
+    },
+    "chinext": {
+      "first": "20100531",
+      "last": "20261231",
+      "rows": 4030,
+      "sha256": "082102b4e50d1627e7fbc089613bd2d418165ab94504aa634dc1de46783d6cbd",
+      "ts_code": "399006.SZ"
+    },
+    "csi300": {
+      "first": "20041231",
+      "last": "20261231",
+      "rows": 5344,
+      "sha256": "8781790717ecededb13f466f1f684f9b75accd10e3ce5f3067243cd12fb07973",
+      "ts_code": "H00300.CSI"
+    },
+    "dividend": {
+      "first": "20041231",
+      "last": "20261231",
+      "rows": 5344,
+      "sha256": "c87c99ebfd50fe1b2ce54740d9caccb4757c5cfdca8ce0086dff5fa709e267ba",
+      "ts_code": "H00922.CSI"
+    },
+    "etf_bond": {
+      "first": "20130325",
+      "last": "20261231",
+      "rows": 3348,
+      "sha256": "82677f6080b431e52adf8bd9788bfb6e6124af0bba4c953c0a81b90e1b95b829",
+      "ts_code": "511010.SH"
+    },
+    "etf_cash": {
+      "first": "20130418",
+      "last": "20261231",
+      "rows": 3332,
+      "sha256": "60a8e1fe2d5a9045004955c6505f91eade026a55520cf88698eb240fc5176d49",
+      "ts_code": "511880.SH"
+    },
+    "etf_csi300": {
+      "first": "20120528",
+      "last": "20261231",
+      "rows": 3549,
+      "sha256": "bc23a43574aca2433df1109efee46021b93edb03c6b60bd6d1a5bdf05d5fe8fd",
+      "ts_code": "510300.SH"
+    },
+    "etf_gold": {
+      "first": "20130729",
+      "last": "20261231",
+      "rows": 3266,
+      "sha256": "8755a492de9e38bc50f51fdae7786502b9fab15b679a1970fe423fcdb6cff652",
+      "ts_code": "518880.SH"
+    },
+    "etf_lowvol": {
+      "first": "20190118",
+      "last": "20261231",
+      "rows": 1928,
+      "sha256": "a66337e61aa0ae2690ebb1e1e1133dca2e3a7dfa8ad31b14b4382aba73a6d7c7",
+      "ts_code": "512890.SH"
+    },
+    "gold": {
+      "first": "20040102",
+      "last": "20261231",
+      "rows": 5592,
+      "sha256": "9029e76c302ab1ba4a82423fc3809081629c649ddbf8282a5bea528a60d917e5",
+      "ts_code": "Au99.99"
+    },
+    "lowvol": {
+      "first": "20051230",
+      "last": "20261231",
+      "rows": 5102,
+      "sha256": "b72dced7c5ab145a9744c18febe223d4dd7974fafffa3ceb05e5b08a7786d8c5",
+      "ts_code": "H20269.CSI"
+    }
+  }
+}
