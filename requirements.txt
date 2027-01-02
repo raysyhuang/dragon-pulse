@@ -10,5 +10,9 @@ python-dotenv>=1.0.0
 pyyaml>=6.0
 fastapi>=0.110.0
 uvicorn>=0.29.0
-akshare>=1.13.62
+# AkShare renames endpoints in patch releases (1.20.44 removed the CSI 300 call),
+# so a minor-version cap is not enough. Bump deliberately after the smoke test.
+# 1.20.40+ requires Python 3.11.5.
+akshare==1.20.70; python_full_version >= "3.11.5"
+akshare>=1.13.62,<1.20.40; python_full_version < "3.11.5"
 tushare>=1.2.89

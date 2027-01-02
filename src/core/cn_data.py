@@ -88,7 +88,16 @@ def _split_cn_symbol(ticker: str) -> Tuple[str, str]:
     return code, exch
 
 
-_INDEX_CODES = {"000001", "000300", "000016", "000905", "399001", "399006"}
+# Full tickers, not bare codes: index codes collide with Shenzhen equities
+# (000001.SH is the SSE Composite, 000001.SZ is Ping An Bank).
+_INDEX_TICKERS = {
+    "000001.SH",
+    "000016.SH",
+    "000300.SH",
+    "000905.SH",
+    "399001.SZ",
+    "399006.SZ",
+}
 
 
 def _ak_fetch_index_daily(code: str, exch: str, start: Optional[datetime], end: Optional[datetime]) -> pd.DataFrame:
@@ -145,7 +154,7 @@ def _ak_fetch_daily(code: str, exch: str, start: Optional[datetime], end: Option
     import akshare as ak  # pyright: ignore[reportMissingModuleSource]
 
     # Route index codes to the index-specific API
-    if code in _INDEX_CODES:
+    if f"{code}.{exch}" in _INDEX_TICKERS:
         return _ak_fetch_index_daily(code, exch, start, end)
 
     start_str = start.strftime("%Y%m%d") if start else None
@@ -187,6 +196,10 @@ def _ak_fetch_daily(code: str, exch: str, start: Optional[datetime], end: Option
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
+    # Eastmoney volume is in lots; convert to shares, matching the Tushare path.
+    if "Volume" in df.columns:
+        df["Volume"] = df["Volume"] * 100.0
+
     return df[["Open", "High", "Low", "Close", "Volume"]].dropna(how="any")
 
 
@@ -206,13 +219,15 @@ def _tushare_fetch_daily(
     end_str = end.strftime("%Y%m%d") if end else None
     adj_map = {"none": None, "": None, "qfq": "qfq", "hfq": "hfq"}
     adj_val = adj_map.get(str(adjust).lower(), None)
+    is_index = ts_code in _INDEX_TICKERS
 
     df = ts.pro_bar(
         ts_code=ts_code,
-        asset="E",
+        # asset="E" silently returns no rows for an index; indices are unadjusted.
+        asset="I" if is_index else "E",
         start_date=start_str,
         end_date=end_str,
-        adj=adj_val,
+        adj=None if is_index else adj_val,
     )
     if df is None or df.empty:
         return pd.DataFrame()
